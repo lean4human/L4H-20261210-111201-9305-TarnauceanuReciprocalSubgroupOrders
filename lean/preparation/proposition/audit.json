@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every subgroup has an identity element, so its cardinality in a finite group is positive and no reciprocal uses denominator zero.",
+      "clause": "reciprocal-sum",
+      "conclusion": "The value compared against the threshold is the sum of reciprocal subgroup orders specified on printed p. 116.",
+      "definitions": "For a finite group, its subgroups are a finite collection. The real finsum is the sum over that whole collection of one divided by each cardinality.",
+      "dependencies": "Mathlib supplies Subgroup, Nat.card, finsum, and coercion from natural numbers to the real field.",
+      "hypotheses": "The definition has a Group instance. The surrounding conjecture supplies the Finite instance required for reading this as a finite sum.",
+      "nonvacuity": "For the trivial group the unique subgroup has order one, and its single summand evaluates to one.",
+      "quantifiers": "The invariant is defined uniformly for every group carrier and group instance, and the conjecture specializes it to finite groups.",
+      "scope_and_credit": "This is Tărnăuceanu’s invariant from Section 1 for the whole subgroup lattice, distinct from his element-order example and the cyclic and normal variants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top and bottom coincide exactly when the group is trivial. In that case the indexed sum contains one term for that subgroup.",
+      "clause": "subgroup-counting",
+      "conclusion": "The summation includes the contributions of the trivial subgroup and the whole group and does not identify conjugate subgroups.",
+      "definitions": "The subtype H is the carrier whose cardinality is Nat.card H. Bottom and top are both elements of the indexing type.",
+      "dependencies": "The finite-sum index uses Mathlib’s actual subgroup structure and its cardinality, with no quotient by equivalence or conjugacy.",
+      "hypotheses": "For a finite ambient group, each subgroup is finite. The conjecture further assumes the ambient group is non-cyclic when testing the comparison.",
+      "nonvacuity": "In the product of two order-two cyclic groups, the three distinct order-two subgroups all contribute one half.",
+      "quantifiers": "The index H ranges over elements of Subgroup G, giving one term for each subgroup even when different subgroups have the same order.",
+      "scope_and_credit": "Counting all actual subgroups follows the definition on p. 116. Restricting the index to cyclic or normal subgroups would instead change the source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint c = 1 and all smaller c are outside the tested thresholds. The strict inequality is preserved.",
+      "clause": "real-threshold",
+      "conclusion": "The target says no real threshold strictly greater than one satisfies the universal bound.",
+      "definitions": "The Lean expression 1 < c is the same strict threshold condition as c > 1 in both translations.",
+      "dependencies": "Existence, negation, and conjunction use ordinary Lean connectives, and the threshold uses the usual real order.",
+      "hypotheses": "The candidate c must satisfy 1 < c together with the universally quantified comparison written after the conjunction.",
+      "nonvacuity": "For example c = 2 satisfies the threshold condition, so the threshold restriction itself is consistent.",
+      "quantifiers": "The negation scopes over the existential choice of a single real c and the entire condition required of that choice.",
+      "scope_and_credit": "This is the choice and scope of c in Tărnăuceanu’s 2024 Conjecture 3.1, with no inserted prime assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group and all other cyclic groups satisfy no non-cyclicity premise. No restriction to a particular non-cyclic family is imposed.",
+      "clause": "group-domain",
+      "conclusion": "For a hypothetical threshold, the bound is tested on every finite non-cyclic group, with the same c throughout.",
+      "definitions": "IsCyclic is cyclicity of the ambient group. The universal domain includes every finite group up to isomorphism via a carrier Fin n.",
+      "dependencies": "Only Mathlib’s Group, Finite, and IsCyclic notions are needed for the domain. Isomorphisms preserve subgroup orders and cyclicity.",
+      "hypotheses": "The target requires a group structure, finite carrier, and ¬ IsCyclic G at the point where it demands the strict inequality.",
+      "nonvacuity": "The product of two cyclic groups of order two is finite, and every element has order at most two, so the product is non-cyclic.",
+      "quantifiers": "After c is chosen, every carrier G in Type and every Group and Finite instance are quantified. Non-cyclicity gates the comparison.",
+      "scope_and_credit": "The domain is precisely the finite non-cyclic groups of Conjecture 3.1. The paper’s particular ZM examples serve its conditional argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since the inner comparison is strict, equality f(G) = c already prevents that G from satisfying it. The frozen target retains this endpoint behavior.",
+      "clause": "strict-bound-direction",
+      "conclusion": "The outer negation is the conjecture itself. Equivalently every eligible c admits a finite non-cyclic G with f(G) ≤ c.",
+      "definitions": "The right side of c < tarnauceanuReciprocalSubgroupOrderSum G is exactly the full subgroup-lattice sum from the first source clause.",
+      "dependencies": "The fixed result has type claim, whose threshold, domain and reciprocal sum agree after unfolding. Its statement takes no Sophie Germain prime premise.",
+      "hypotheses": "The nested comparison is required only after the hypothesized threshold meets 1 < c and the finite group meets ¬ IsCyclic G.",
+      "nonvacuity": "A finite non-cyclic group contributes at least the two distinct terms 1 and 1 divided by its order. The conjecture still asks about uniform bounds above one.",
+      "quantifiers": "The order is no real c greater than one such that every finite non-cyclic G has f(G) greater than c, with a single c shared across G.",
+      "scope_and_credit": "Tărnăuceanu stated the conjecture and proved the conditional implication in 2024. The fixed TrureTuring theorem supplies the unconditional positive proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbd6610dd77955358eec27b9e2104907f6f57ece9ca98e5979c8e9d436e34da6",
+  "repository": "lean4human/L4H-20261210-111201-9305-TarnauceanuReciprocalSubgroupOrders",
+  "reviewer_operation": "site-review-ItihIvFLMJU8F_xtbbs726WFIhHHe0PKv5BnQ3JvKpc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and assumptions reproduce the whole definition from Section 1 and the complete assertion of Conjecture 3.1. The bilingual text agrees on all subgroups, the real threshold, the finite non-cyclic domain, and both strict inequalities. The pages following the conjecture add the Sophie Germain prime premise to the paper’s conditional argument, with the conjecture statement itself remaining unconditional.",
+  "source_digest": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070",
+  "target_id": "proposition"
+}
