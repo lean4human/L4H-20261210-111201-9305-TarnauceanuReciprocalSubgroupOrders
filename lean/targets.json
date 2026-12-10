@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111201-9305-TarnauceanuReciprocalSubgroupOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups and define\n\n$$\nf(G)=\\sum_{H\\in L(G)}\\frac{1}{|H|}.\n$$\n\nProve that there is no real number $c>1$ such that $f(G)>c$ for every finite non-cyclic group $G$.",
+          "title": "Tărnăuceanu's reciprocal subgroup-order conjecture (Conjecture 3.1)",
+          "value": "The conjecture asks whether the reciprocal subgroup-order invariant can approach $1$ arbitrarily closely among finite non-cyclic groups. It relates subgroup structure to the possible values of this arithmetic invariant."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，$L(G)$ 为其全体子群构成的格，定义\n\n$$\nf(G)=\\sum_{H\\in L(G)}\\frac{1}{|H|}.\n$$\n\n证明不存在实数 $c>1$，使得对每个有限非循环群 $G$ 都有 $f(G)>c$。",
+          "title": "Tărnăuceanu 的子群阶倒数和猜想（猜想 3.1）",
+          "value": "该猜想询问在有限非循环群中，子群阶倒数和能否任意逼近 $1$。它将有限群的子群结构与这一算术指标的可能取值联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marius Tărnăuceanu"
+        ],
+        "locator": "Section 3, Conjecture 3.1, printed p. 119 (PDF p. 5). The definition of f(G) is in Section 1, printed p. 116 (PDF p. 2).",
+        "path": "README.md",
+        "prior_credit": "Tărnăuceanu posed Conjecture 3.1 in 2024 and proved it conditionally on the infinitude of Sophie Germain primes (pp. 119–120). The cited TrureTuring theorem result proves the full conjecture unconditionally at the fixed revision.",
+        "revision": "37ead8a22028cc0c554a4ee60f2d70fc80017e50",
+        "sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070"
+      },
+      "state": "preparing",
+      "target_digest": "60e022ca6c90e5678e4d24d045c4017d9d059cfafa266de2ec567393b7188340"
+    }
+  }
 }
