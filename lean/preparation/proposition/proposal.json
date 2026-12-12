@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups and define\n\n$$\nf(G)=\\sum_{H\\in L(G)}\\frac{1}{|H|}.\n$$",
+      "id": "reciprocal-sum",
+      "lean_fragment": "noncomputable def tarnauceanuReciprocalSubgroupOrderSum (G : Type) [Group G] : ℝ :=\n  ∑ᶠ H : Subgroup G, (1 : ℝ) / (Nat.card H : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum counts every subgroup $H\\le G$ once, including the trivial subgroup and $G$ itself.",
+      "id": "subgroup-counting",
+      "lean_fragment": "∑ᶠ H : Subgroup G, (1 : ℝ) / (Nat.card H : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is no real number $c>1$",
+      "id": "real-threshold",
+      "lean_fragment": "¬ ∃ c : ℝ, 1 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite non-cyclic group $G$.",
+      "id": "group-domain",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G], ¬ IsCyclic G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there is no real number $c>1$ such that $f(G)>c$ for every finite non-cyclic group $G$.",
+      "id": "strict-bound-direction",
+      "lean_fragment": "¬ ∃ c : ℝ, 1 < c ∧\n    ∀ (G : Type) [Group G] [Finite G], ¬ IsCyclic G →\n      c < tarnauceanuReciprocalSubgroupOrderSum G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37ead8a22028cc0c554a4ee60f2d70fc80017e50",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the exact real quantifier and strict inequalities and indexes the sum by actual subgroups. The fixed TrureTuring result proves this proposition unconditionally.",
+      "credit": "Marius Tărnăuceanu posed Conjecture 3.1 in 2024 and gave the conditional argument assuming infinitely many Sophie Germain primes. The cited TrureTuring contributors supplied the unconditional formal theorem.",
+      "motivation": "The threshold question tests how close the sum of reciprocal subgroup orders can come to 1 among finite non-cyclic groups.",
+      "statement": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups and define\n\n$$\nf(G)=\\sum_{H\\in L(G)}\\frac{1}{|H|}.\n$$\n\nProve that there is no real number $c>1$ such that $f(G)>c$ for every finite non-cyclic group $G$.",
+      "title": "Tărnăuceanu's reciprocal subgroup-order conjecture (Conjecture 3.1)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题逐一对应原文的实数量词、严格不等式和全体实际子群上的求和。固定版本的 TrureTuring 定理给出无条件证明。",
+      "credit": "Marius Tărnăuceanu 于 2024 年提出猜想 3.1，并在假设 Sophie Germain 素数无穷多时给出证明。所引 TrureTuring 贡献者给出无条件的形式化定理。",
+      "motivation": "这个阈值问题询问有限非循环群的子群阶倒数和能否任意接近 1。",
+      "statement": "设 $G$ 为有限群，$L(G)$ 为其全体子群构成的格，定义\n\n$$\nf(G)=\\sum_{H\\in L(G)}\\frac{1}{|H|}.\n$$\n\n证明不存在实数 $c>1$，使得对每个有限非循环群 $G$ 都有 $f(G)>c$。",
+      "title": "Tărnăuceanu 的子群阶倒数和猜想（猜想 3.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111201-9305-TarnauceanuReciprocalSubgroupOrders",
+  "review_scope": {
+    "boundary_cases": "The condition 1 < c omits the endpoint. The summands always have positive denominator because every subgroup contains the identity. The trivial group is cyclic and has just one subgroup.",
+    "correspondence": {
+      "conclusion": "The frozen target negates existence of the real threshold together with the strict inequality holding for every finite non-cyclic group.",
+      "correspondence": "The target sum agrees with the publication formula term by term, and c < f(G) is exactly the paper’s f(G) > c. The threshold precedes the universally quantified group.",
+      "definitions": "The real-valued finsum uses every Subgroup G as a separate index and divides one by its natural cardinality coerced to the reals.",
+      "hypotheses": "A hypothetical threshold is real and exceeds one. The inner test applies to a group precisely under its finite instance and the non-cyclicity hypothesis.",
+      "reviewer": "site-review-ItihIvFLMJU8F_xtbbs726WFIhHHe0PKv5BnQ3JvKpc",
+      "scope": "The target is Section 3, Conjecture 3.1 for the whole subgroup lattice. Section 1 separately asks for two classifications using restricted subgroup collections.",
+      "source_statement": "Conjecture 3.1 on printed p. 119 negates a strict common lower bound above one for the invariant defined in Section 1 on printed p. 116."
+    },
+    "dependencies": "The target uses Mathlib group, finiteness, cyclicity, subgroup, cardinality, and real finsum definitions. The pinned proof wrapper unfolds the two matching definitions on each side.",
+    "domains": "The threshold lives in the reals. Finite groups can be transported to a carrier Fin n in Type with subgroup cardinalities, the sum, and cyclicity preserved.",
+    "nonvacuity": "There are real thresholds greater than one and finite non-cyclic groups, for example the product of two cyclic groups of order two. In particular the quantified domain is inhabited.",
+    "preparer": "site-publication-37ead8a22028cc0c554a4ee60f2d70fc80017e50",
+    "reviewer": "site-review-ItihIvFLMJU8F_xtbbs726WFIhHHe0PKv5BnQ3JvKpc",
+    "source_sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070",
+    "target_digest": "60e022ca6c90e5678e4d24d045c4017d9d059cfafa266de2ec567393b7188340"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marius Tărnăuceanu"
+    ],
+    "locator": "Section 3, Conjecture 3.1, printed p. 119 (PDF p. 5). The definition of f(G) is in Section 1, printed p. 116 (PDF p. 2).",
+    "path": "README.md",
+    "prior_credit": "Tărnăuceanu posed Conjecture 3.1 in 2024 and proved it conditionally on the infinitude of Sophie Germain primes (pp. 119–120). The cited TrureTuring theorem result proves the full conjecture unconditionally at the fixed revision.",
+    "revision": "37ead8a22028cc0c554a4ee60f2d70fc80017e50",
+    "sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070"
+  },
+  "source_digest": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070",
+  "sources": {
+    "README.md": {
+      "sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The sum of the reciprocals of all subgroup orders. -/\nnoncomputable def tarnauceanuReciprocalSubgroupOrderSum (G : Type) [Group G] : ℝ :=\n  ∑ᶠ H : Subgroup G, (1 : ℝ) / (Nat.card H : ℝ)\n\n/-- Tărnăuceanu's Conjecture 3.1 (2024). -/\ndef wishpool_target_prop : Prop :=\n  ¬ ∃ c : ℝ, 1 < c ∧\n    ∀ (G : Type) [Group G] [Finite G], ¬ IsCyclic G →\n      c < tarnauceanuReciprocalSubgroupOrderSum G\n",
+    "state": "preparing",
+    "target_digest": "60e022ca6c90e5678e4d24d045c4017d9d059cfafa266de2ec567393b7188340"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想询问在有限非循环群中，子群阶倒数和能否任意逼近 $1$。它将有限群的子群结构与这一算术指标的可能取值联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition 1 < c omits the endpoint. The summands always have positive denominator because every subgroup contains the identity. The trivial group is cyclic and has just one subgroup.",
+        "correspondence": {
+          "conclusion": "The frozen target negates existence of the real threshold together with the strict inequality holding for every finite non-cyclic group.",
+          "correspondence": "The target sum agrees with the publication formula term by term, and c < f(G) is exactly the paper’s f(G) > c. The threshold precedes the universally quantified group.",
+          "definitions": "The real-valued finsum uses every Subgroup G as a separate index and divides one by its natural cardinality coerced to the reals.",
+          "hypotheses": "A hypothetical threshold is real and exceeds one. The inner test applies to a group precisely under its finite instance and the non-cyclicity hypothesis.",
+          "reviewer": "site-review-ItihIvFLMJU8F_xtbbs726WFIhHHe0PKv5BnQ3JvKpc",
+          "scope": "The target is Section 3, Conjecture 3.1 for the whole subgroup lattice. Section 1 separately asks for two classifications using restricted subgroup collections.",
+          "source_statement": "Conjecture 3.1 on printed p. 119 negates a strict common lower bound above one for the invariant defined in Section 1 on printed p. 116."
+        },
+        "dependencies": "The target uses Mathlib group, finiteness, cyclicity, subgroup, cardinality, and real finsum definitions. The pinned proof wrapper unfolds the two matching definitions on each side.",
+        "domains": "The threshold lives in the reals. Finite groups can be transported to a carrier Fin n in Type with subgroup cardinalities, the sum, and cyclicity preserved.",
+        "evidence": {
+          "audit_sha256": "e465075b981d91ce9020bc9766ced76bceba16435749c7fe3617ddd3227dad2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bbd6610dd77955358eec27b9e2104907f6f57ece9ca98e5979c8e9d436e34da6"
+        },
+        "nonvacuity": "There are real thresholds greater than one and finite non-cyclic groups, for example the product of two cyclic groups of order two. In particular the quantified domain is inhabited.",
+        "preparer": "site-publication-37ead8a22028cc0c554a4ee60f2d70fc80017e50",
+        "reviewer": "site-review-ItihIvFLMJU8F_xtbbs726WFIhHHe0PKv5BnQ3JvKpc",
+        "source_sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070",
+        "target_digest": "60e022ca6c90e5678e4d24d045c4017d9d059cfafa266de2ec567393b7188340"
+      },
       "source": {
         "authors": [
           "Marius Tărnăuceanu"
@@ -34,7 +58,7 @@
         "revision": "37ead8a22028cc0c554a4ee60f2d70fc80017e50",
         "sha256": "0da38c1091d41f6e993d0e34d514cc1785ae70e6e436f7ae5074e5b892c23070"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60e022ca6c90e5678e4d24d045c4017d9d059cfafa266de2ec567393b7188340"
     }
   }
